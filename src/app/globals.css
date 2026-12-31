@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f7f4ee;
+  --bg-surface: #fdfbf7;
+  --bg-muted: #efeae0;
+  --ink-primary: #1d231f;
+  --ink-secondary: #565e58;
+  --ink-muted: #7a817b;
+  --forest: #1f3a2e;
+  --forest-dark: #152a20;
+  --sage: #4f6d5a;
+  --earth: #9a6342;
+  --border-hairline: #ddd6c8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-muted: var(--bg-muted);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-sage: var(--sage);
+  --color-earth: var(--earth);
+  --color-hairline: var(--border-hairline);
+
+  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", sans-serif;
+  --font-serif: var(--font-noto-serif-kr), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 마크다운(영농일지·상품 상세) 에디토리얼 본문 스타일 */
+.editorial-prose {
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.editorial-prose > * + * {
+  margin-top: 1.35rem;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--forest);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorial-prose p {
+  color: var(--ink-secondary);
+}
+
+.editorial-prose strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  padding-left: 1.4rem;
+  color: var(--ink-secondary);
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-top: 0.5rem;
+}
+
+.editorial-prose blockquote {
+  border-left: 3px solid var(--earth);
+  background-color: var(--bg-muted);
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--forest);
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.editorial-prose blockquote p {
+  color: var(--forest);
+}
+
+.editorial-prose img {
+  width: 100%;
+  border-radius: 0.75rem;
+  margin: 2rem 0;
+  border: 1px solid var(--border-hairline);
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.95rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.editorial-prose th {
+  background-color: var(--bg-muted);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.editorial-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.editorial-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 2.5rem 0;
 }

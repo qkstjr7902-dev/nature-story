@@ -1,69 +1,380 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Calendar, Leaf, MapPin } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import {
+  formatDate,
+  formatPrice,
+  getAllJournalPosts,
+  getAllProducts,
+} from "@/lib/content";
 
-export default function Home() {
+export default async function HomePage() {
+  const [products, journalPosts] = await Promise.all([
+    getAllProducts(),
+    getAllJournalPosts(),
+  ]);
+
+  const featuredProducts = products.filter((p) => p.featured).slice(0, 3);
+  const displayProducts =
+    featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
+
+  const [latestPost, ...secondaryPosts] = journalPosts.slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div>
+      {/* 1. 히어로 섹션 */}
+      <section className="relative overflow-hidden border-b border-hairline">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="font-display text-xs sm:text-sm tracking-[0.24em] text-earth uppercase font-medium">
+                {siteConfig.hero.eyebrow}
+              </p>
+
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-forest leading-[1.28] tracking-tight break-keep">
+                {siteConfig.hero.titleLine1}
+                <br />
+                {siteConfig.hero.titleLine2}
+              </h1>
+
+              <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl break-keep">
+                {siteConfig.hero.subtitle}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  href={siteConfig.hero.primaryCta.href}
+                  className="inline-flex items-center gap-2 rounded-full bg-forest text-surface px-6 py-3.5 text-sm font-medium hover:bg-forest-dark transition-colors"
+                >
+                  <span>{siteConfig.hero.primaryCta.label}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  href={siteConfig.hero.secondaryCta.href}
+                  className="inline-flex items-center gap-2 rounded-full bg-surface text-forest border border-hairline px-6 py-3.5 text-sm font-medium hover:border-forest transition-colors"
+                >
+                  <span>{siteConfig.hero.secondaryCta.label}</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative rounded-3xl overflow-hidden border border-hairline bg-muted shadow-sm aspect-[16/11]">
+                <img
+                  src={siteConfig.hero.image}
+                  alt={siteConfig.hero.imageAlt}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/30 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-3 rounded-2xl bg-surface/90 backdrop-blur-md px-4 py-3 border border-hairline/80">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0">
+                      <Leaf className="w-4 h-4" />
+                    </span>
+                    <div className="text-xs leading-snug">
+                      <p className="font-semibold text-forest">산지 직송 제철 큐레이션</p>
+                      <p className="text-ink-muted">친환경·무농약 인증 농가와 함께합니다</p>
+                    </div>
+                  </div>
+                  <a
+                    href={siteConfig.store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-forest hover:underline shrink-0"
+                  >
+                    <span>스토어</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. 핵심 신뢰 지표 바 */}
+      <section className="bg-muted/70 border-b border-hairline">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {siteConfig.metrics.map((metric) => (
+              <div key={metric.label} className="space-y-1">
+                <p className="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+                  {metric.value}
+                </p>
+                <p className="text-xs sm:text-sm text-ink-secondary break-keep">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. 제철 추천 상품 섹션 */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="space-y-2">
+            <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
+              Seasonal Selection
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+              지금 가장 맛있는 제철 먹거리
+            </h2>
+          </div>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:gap-2.5 transition-all"
+          >
+            <span>전체 상품 보기</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {displayProducts.map((product) => {
+            const buyUrl = product.buyUrl || siteConfig.store.url;
+            return (
+              <article
+                key={product.slug}
+                className="group flex flex-col bg-surface rounded-2xl border border-hairline overflow-hidden hover:border-forest/40 transition-all"
+              >
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="relative aspect-[4/3] overflow-hidden bg-muted block"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface/92 text-forest backdrop-blur-sm border border-hairline/70">
+                    {product.certification}
+                  </span>
+                </Link>
+
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between text-xs text-ink-muted mb-2">
+                    <span className="text-earth font-medium">{product.category}</span>
+                    <span>{product.origin}</span>
+                  </div>
+                  <Link href={`/products/${product.slug}`}>
+                    <h3 className="font-serif text-xl font-semibold text-ink group-hover:text-forest transition-colors break-keep">
+                      {product.title}
+                    </h3>
+                  </Link>
+                  <p className="mt-2 text-sm text-ink-secondary line-clamp-2 break-keep flex-1">
+                    {product.summary || product.subtitle}
+                  </p>
+
+                  <div className="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                    <div>
+                      <p className="font-serif text-lg font-semibold text-forest">
+                        {formatPrice(product.price)}
+                      </p>
+                      <p className="text-xs text-ink-muted">{product.unit}</p>
+                    </div>
+                    <a
+                      href={buyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-forest text-surface px-3.5 py-1.5 text-xs font-medium hover:bg-forest-dark transition-colors"
+                    >
+                      <span>구매하기</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. 영농일지 매거진 섹션 */}
+      <section className="bg-muted/60 border-y border-hairline py-20 sm:py-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="space-y-2">
+              <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
+                Farming Journal
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+                산지에서 전해온 영농일지
+              </h2>
+            </div>
+            <Link
+              href="/journal"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:gap-2.5 transition-all"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <span>영농일지 전체보기</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {latestPost && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {/* 좌측 대표 일지 */}
+              <article className="lg:col-span-7 group bg-surface rounded-2xl border border-hairline overflow-hidden flex flex-col hover:border-forest/40 transition-colors">
+                <Link
+                  href={`/journal/${latestPost.slug}`}
+                  className="relative aspect-[16/10] overflow-hidden bg-muted block"
+                >
+                  <img
+                    src={latestPost.coverImage}
+                    alt={latestPost.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
+                <div className="p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted mb-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-muted text-earth font-medium">
+                        {latestPost.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {formatDate(latestPost.date)}
+                      </span>
+                    </div>
+                    <Link href={`/journal/${latestPost.slug}`}>
+                      <h3 className="font-serif text-2xl font-semibold text-ink group-hover:text-forest transition-colors leading-snug break-keep">
+                        {latestPost.title}
+                      </h3>
+                    </Link>
+                    <p className="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed break-keep">
+                      {latestPost.excerpt}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-xs text-ink-muted">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-sage" />
+                      {latestPost.farmLocation}
+                    </span>
+                    <Link
+                      href={`/journal/${latestPost.slug}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-forest"
+                    >
+                      <span>읽어보기</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+
+              {/* 우측 서브 일지 2건 */}
+              <div className="lg:col-span-5 flex flex-col gap-6">
+                {secondaryPosts.map((post) => (
+                  <article
+                    key={post.slug}
+                    className="group bg-surface rounded-2xl border border-hairline overflow-hidden flex-1 flex flex-col justify-between hover:border-forest/40 transition-colors"
+                  >
+                    <div className="grid grid-cols-12 h-full">
+                      <Link
+                        href={`/journal/${post.slug}`}
+                        className="col-span-5 relative min-h-[150px] overflow-hidden bg-muted block"
+                      >
+                        <img
+                          src={post.coverImage}
+                          alt={post.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </Link>
+                      <div className="col-span-7 p-5 flex flex-col justify-between">
+                        <div>
+                          <p className="text-[11px] text-earth font-medium mb-1.5">
+                            {post.category} · {formatDate(post.date)}
+                          </p>
+                          <Link href={`/journal/${post.slug}`}>
+                            <h3 className="font-serif text-base sm:text-lg font-semibold text-ink group-hover:text-forest transition-colors leading-snug line-clamp-2 break-keep">
+                              {post.title}
+                            </h3>
+                          </Link>
+                          <p className="mt-2 text-xs text-ink-secondary line-clamp-2 break-keep">
+                            {post.excerpt}
+                          </p>
+                        </div>
+                        <p className="mt-3 text-[11px] text-ink-muted inline-flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-sage" />
+                          {post.farmLocation}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. 자연이야기 브랜드 철학 */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        <div className="max-w-2xl mb-14 space-y-3">
+          <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
+            Our Philosophy
           </p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest break-keep">
+            자연이야기가 지키는 세 가지 약속
+          </h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {siteConfig.values.map((val) => (
+            <div
+              key={val.number}
+              className="rounded-2xl bg-surface border border-hairline p-7 sm:p-8 space-y-4"
+            >
+              <span className="font-display text-3xl text-earth/80 italic block">
+                {val.number}
+              </span>
+              <h3 className="font-serif text-xl font-semibold text-forest break-keep">
+                {val.title}
+              </h3>
+              <p className="text-sm text-ink-secondary leading-relaxed break-keep">
+                {val.description}
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* 6. 하단 스토어 CTA 배너 */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="rounded-3xl bg-forest text-canvas px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="space-y-3 max-w-xl">
+            <p className="font-display text-xs tracking-[0.24em] text-canvas/65 uppercase">
+              Direct From Farm
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold leading-snug break-keep">
+              오늘 수확한 제철 친환경 농산물을
+              <br />
+              스토어에서 바로 만나보세요.
+            </h2>
+            <p className="text-sm text-canvas/75 break-keep">
+              산지 직송으로 신선하게 포장해 문 앞까지 안전하게 보내드립니다.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={siteConfig.store.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-canvas text-forest px-6 py-3.5 text-sm font-semibold hover:bg-muted transition-colors"
+            >
+              <span>{siteConfig.store.label}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full border border-canvas/30 text-canvas px-6 py-3.5 text-sm font-medium hover:bg-canvas/10 transition-colors"
+            >
+              <span>브랜드 스토리</span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
