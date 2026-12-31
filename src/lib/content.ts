@@ -41,6 +41,7 @@ export interface JournalPost {
   coverImage: string;
   excerpt: string;
   readingTime: string;
+  relatedProduct?: string;
   contentHtml: string;
 }
 
@@ -150,6 +151,7 @@ export async function getAllJournalPosts(): Promise<JournalPost[]> {
         coverImage: String(data.coverImage ?? "/images/journal-sprouts.jpg"),
         excerpt: String(data.excerpt ?? ""),
         readingTime: estimateReadingTime(content),
+        relatedProduct: data.relatedProduct ? String(data.relatedProduct) : undefined,
         contentHtml,
       } satisfies JournalPost;
     })
@@ -178,6 +180,7 @@ export async function getJournalPostBySlug(slug: string): Promise<JournalPost | 
     coverImage: String(data.coverImage ?? "/images/journal-sprouts.jpg"),
     excerpt: String(data.excerpt ?? ""),
     readingTime: estimateReadingTime(content),
+    relatedProduct: data.relatedProduct ? String(data.relatedProduct) : undefined,
     contentHtml,
   };
 }

@@ -222,17 +222,17 @@ export default async function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="space-y-2">
               <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
-                Farming Journal
+                Nature Story Magazine
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest">
-                산지에서 전해온 영농일지
+                자연이야기 매거진 · 영농일지
               </h2>
             </div>
             <Link
               href="/journal"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:gap-2.5 transition-all"
             >
-              <span>영농일지 전체보기</span>
+              <span>매거진 전체보기</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

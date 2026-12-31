@@ -38,7 +38,7 @@ export const siteConfig = {
       href: "/products",
     },
     secondaryCta: {
-      label: "영농일지 읽기",
+      label: "매거진 · 영농일지",
       href: "/journal",
     },
   },
@@ -124,7 +124,7 @@ export const siteConfig = {
   nav: [
     { label: "브랜드 스토리", href: "/about" },
     { label: "상품 소개", href: "/products" },
-    { label: "영농일지", href: "/journal" },
+    { label: "매거진", href: "/journal" },
     { label: "문의·오시는 길", href: "/contact" },
   ],
 } as const;

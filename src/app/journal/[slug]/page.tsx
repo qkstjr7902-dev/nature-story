@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, CloudSun, MapPin, User } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Calendar,
+  CloudSun,
+  MapPin,
+  User,
+} from "lucide-react";
+import { siteConfig } from "@/config/site";
 import {
   formatDate,
+  formatPrice,
   getAllJournalPosts,
   getJournalPostBySlug,
+  getProductBySlug,
 } from "@/lib/content";
 
 interface JournalDetailPageProps {
@@ -66,7 +76,12 @@ export default async function JournalDetailPage({
     notFound();
   }
 
-  const allPosts = await getAllJournalPosts();
+  const [allPosts, relatedProduct] = await Promise.all([
+    getAllJournalPosts(),
+    post.relatedProduct
+      ? getProductBySlug(post.relatedProduct)
+      : Promise.resolve(null),
+  ]);
   const otherPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
@@ -76,7 +91,7 @@ export default async function JournalDetailPage({
         className="inline-flex items-center gap-1.5 text-sm text-ink-secondary hover:text-forest transition-colors mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>영농일지 목록으로 돌아가기</span>
+        <span>매거진 목록으로 돌아가기</span>
       </Link>
 
       {/* 아티클 헤더 */}
@@ -148,11 +163,67 @@ export default async function JournalDetailPage({
         </div>
       )}
 
-      {/* 다른 영농일지 */}
+      {/* 관련 상품 연결 카드 (글 → 구매 전환) */}
+      {relatedProduct && (
+        <section className="max-w-3xl mx-auto mt-12">
+          <div className="rounded-2xl bg-surface border border-hairline p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+            <Link
+              href={`/products/${relatedProduct.slug}`}
+              className="w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden bg-muted shrink-0 block"
+            >
+              <img
+                src={relatedProduct.image}
+                alt={relatedProduct.title}
+                className="w-full h-full object-cover"
+              />
+            </Link>
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <p className="text-xs font-medium text-earth">
+                이 글에서 소개한 제철 상품
+              </p>
+              <Link href={`/products/${relatedProduct.slug}`}>
+                <h3 className="font-serif text-lg sm:text-xl font-semibold text-forest hover:underline break-keep">
+                  {relatedProduct.title}
+                </h3>
+              </Link>
+              <p className="text-xs sm:text-sm text-ink-secondary line-clamp-2 break-keep">
+                {relatedProduct.summary || relatedProduct.subtitle}
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-serif text-base font-semibold text-forest">
+                  {formatPrice(relatedProduct.price)}{" "}
+                  <span className="font-sans text-xs font-normal text-ink-muted">
+                    / {relatedProduct.unit}
+                  </span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/products/${relatedProduct.slug}`}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-ink-secondary hover:border-forest hover:text-forest transition-colors"
+                  >
+                    상품 상세
+                  </Link>
+                  <a
+                    href={relatedProduct.buyUrl || siteConfig.store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-medium bg-forest text-surface hover:bg-forest-dark transition-colors"
+                  >
+                    <span>스토어 구매</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 다른 매거진 글 */}
       {otherPosts.length > 0 && (
         <section className="mt-16 pt-12 border-t border-hairline">
           <h2 className="font-serif text-2xl font-semibold text-forest mb-6">
-            다른 영농일지 이어서 읽기
+            다른 이야기 이어서 읽기
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {otherPosts.map((other) => (

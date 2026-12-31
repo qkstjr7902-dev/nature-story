@@ -57,9 +57,12 @@ summary: "카드에 노출되는 짧은 한 줄 설명입니다."
 
 ---
 
-## 4. 새 영농일지 올리기
+## 4. 매거진 · 영농일지 올리기
 
-`content/journal/` 폴더에 새 `.md` 파일(예: `2026-07-summer-rain.md`)을 추가하면 영농일지 목록에 날짜 최신순으로 자동 정렬되어 올라갑니다.
+`content/journal/` 폴더에 새 `.md` 파일(예: `2026-07-summer-rain.md`)을 추가하면 매거진 목록에 날짜 최신순으로 자동 정렬되어 올라갑니다.
+
+- 추천 `category` 값: `영농일지`, `보관·레시피`, `농부 인터뷰`, `친환경 상식`
+- `relatedProduct`에 상품 파일명(예: `"heirloom-cherry-tomato"`)을 넣으면 글 하단에 **관련 상품 카드 + 스마트스토어 구매 버튼**이 자동으로 표시됩니다.
 
 ```markdown
 ---
@@ -68,9 +71,10 @@ date: "2026-07-15"
 author: "자연이야기 산지기록팀"
 farmLocation: "경기도 양평군"
 weather: "비 온 뒤 맑음 · 24°C"
-category: "밭 관리"
+category: "영농일지"
 tags: ["영농일지", "장마철", "배수관리"]
 coverImage: "/images/journal-summer.jpg"
+relatedProduct: "seasonal-greens-box"
 excerpt: "목록 카드에 표시될 짧은 요약 문장입니다."
 ---
 
