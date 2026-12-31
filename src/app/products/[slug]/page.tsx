@@ -81,7 +81,7 @@ export default async function ProductDetailPage({
   const buyUrl = product.buyUrl || siteConfig.store.url;
 
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 pb-24 sm:py-16">
       <Link
         href="/products"
         className="inline-flex items-center gap-1.5 text-sm text-ink-secondary hover:text-forest transition-colors mb-8"
@@ -209,7 +209,7 @@ export default async function ProductDetailPage({
                 href={`/products/${item.slug}`}
                 className="group flex items-center gap-5 p-4 rounded-2xl bg-surface border border-hairline hover:border-forest/40 transition-colors"
               >
-                <div className="w-28 h-24 rounded-xl overflow-hidden bg-muted shrink-0">
+                <div className="w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden bg-muted shrink-0">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -230,6 +230,26 @@ export default async function ProductDetailPage({
           </div>
         </section>
       )}
+      {/* 모바일 하단 고정 구매 바 */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-surface/95 backdrop-blur-md border-t border-hairline px-4 py-3 shadow-lg">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="font-serif text-lg font-semibold text-forest leading-tight">
+              {formatPrice(product.price)}
+            </p>
+            <p className="text-[11px] text-ink-muted truncate">{product.unit}</p>
+          </div>
+          <a
+            href={buyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest text-surface px-5 py-3 text-sm font-medium hover:bg-forest-dark transition-colors shrink-0"
+          >
+            <span>스마트스토어 구매</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

@@ -29,8 +29,8 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
 
   return (
     <div>
-      {/* 카테고리 필터 */}
-      <div className="flex flex-wrap items-center gap-2.5 mb-10">
+      {/* 카테고리 필터 (모바일 가로 스와이프 지원) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap mb-8 sm:mb-10">
         {categories.map((category) => {
           const active = selectedCategory === category;
           return (
@@ -38,7 +38,7 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full text-sm transition-colors border ${
+              className={`shrink-0 px-4 py-2 rounded-full text-sm transition-colors border ${
                 active
                   ? "bg-forest text-surface border-forest font-medium"
                   : "bg-surface text-ink-secondary border-hairline hover:border-forest/50 hover:text-forest"
@@ -104,18 +104,18 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
                     {product.summary || product.subtitle}
                   </p>
 
-                  <div className="mt-5 pt-4 border-t border-hairline flex items-end justify-between gap-3">
-                    <div>
+                  <div className="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div className="flex items-baseline sm:block justify-between">
                       <p className="font-serif text-lg font-semibold text-forest">
                         {formatWon(product.price)}
                       </p>
                       <p className="text-xs text-ink-muted">{product.unit}</p>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="grid grid-cols-2 sm:flex items-center gap-2">
                       <Link
                         href={`/products/${product.slug}`}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border border-hairline text-ink-secondary hover:border-forest hover:text-forest transition-colors"
+                        className="inline-flex items-center justify-center px-3 py-2 sm:py-1.5 rounded-full text-xs font-medium border border-hairline text-ink-secondary hover:border-forest hover:text-forest transition-colors"
                       >
                         자세히
                       </Link>
@@ -123,7 +123,7 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
                         href={storeLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium bg-forest text-surface hover:bg-forest-dark transition-colors"
+                        className="inline-flex items-center justify-center gap-1 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-forest text-surface hover:bg-forest-dark transition-colors"
                       >
                         <span>구매하기</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />

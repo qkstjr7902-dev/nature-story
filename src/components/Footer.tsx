@@ -4,8 +4,8 @@ import { siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="bg-forest text-canvas/90 mt-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
+    <footer className="bg-forest text-canvas/90 mt-16 sm:mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-canvas/15">
           {/* 브랜드 소개 */}
           <div className="md:col-span-5 space-y-4">

@@ -44,7 +44,7 @@ export function SeasonalCalendar() {
       {/* 월 선택 바 + 연간 보기 토글 */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div
-          className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2 flex-1"
+          className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2 flex-1"
           role="tablist"
           aria-label="월별 제철 작물 선택"
         >
@@ -90,80 +90,87 @@ export function SeasonalCalendar() {
 
       {showYearMatrix ? (
         /* 연간 수확 타임라인 매트릭스 */
-        <div className="rounded-2xl bg-surface border border-hairline overflow-x-auto">
-          <table className="w-full min-w-[680px] text-sm">
-            <thead>
-              <tr className="border-b border-hairline bg-muted/60 text-xs text-ink-muted">
-                <th className="py-3.5 px-5 text-left font-semibold text-forest">
-                  작물명
-                </th>
-                {MONTHS.map((m) => (
-                  <th
-                    key={m}
-                    className={`py-3.5 px-2 text-center font-medium ${
-                      m === currentMonth ? "text-earth font-bold" : ""
-                    }`}
-                  >
-                    {m}월
+        <div className="space-y-2">
+          <p className="md:hidden text-xs text-ink-muted text-right">
+            ← 좌우로 밀어 전체 월 보기 →
+          </p>
+          <div className="rounded-2xl bg-surface border border-hairline overflow-x-auto">
+            <table className="w-full min-w-[680px] text-sm">
+              <thead>
+                <tr className="border-b border-hairline bg-muted/60 text-xs text-ink-muted">
+                  <th className="sticky left-0 z-10 bg-muted py-3.5 px-4 sm:px-5 text-left font-semibold text-forest">
+                    작물명
                   </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {seasonalCrops.map((crop) => (
-                <tr
-                  key={crop.id}
-                  className="border-b border-hairline last:border-b-0 hover:bg-canvas/60 transition-colors"
-                >
-                  <td className="py-3.5 px-5">
-                    {crop.productSlug ? (
-                      <Link
-                        href={`/products/${crop.productSlug}`}
-                        className="font-medium text-forest hover:underline"
-                      >
-                        {crop.name}
-                      </Link>
-                    ) : (
-                      <span className="font-medium text-ink">{crop.name}</span>
-                    )}
-                    <span className="block text-xs text-ink-muted">
-                      {crop.origin} · {crop.category}
-                    </span>
-                  </td>
-                  {MONTHS.map((m) => {
-                    const isPeak = crop.peakMonths.includes(m);
-                    const isAvailable = crop.months.includes(m);
-                    return (
-                      <td key={m} className="py-3.5 px-1.5 text-center">
-                        {isPeak ? (
-                          <span
-                            className="inline-block w-5 h-5 rounded-full bg-forest"
-                            title={`${m}월 절정기`}
-                          />
-                        ) : isAvailable ? (
-                          <span
-                            className="inline-block w-5 h-5 rounded-full bg-sage/35"
-                            title={`${m}월 출하`}
-                          />
-                        ) : (
-                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-hairline" />
-                        )}
-                      </td>
-                    );
-                  })}
+                  {MONTHS.map((m) => (
+                    <th
+                      key={m}
+                      className={`py-3.5 px-2 text-center font-medium ${
+                        m === currentMonth ? "text-earth font-bold" : ""
+                      }`}
+                    >
+                      {m}월
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="px-5 py-3 bg-muted/40 border-t border-hairline flex items-center gap-5 text-xs text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full bg-forest inline-block" />
-              가장 맛있는 절정기
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full bg-sage/35 inline-block" />
-              수확·출하 가능
-            </span>
+              </thead>
+              <tbody>
+                {seasonalCrops.map((crop) => (
+                  <tr
+                    key={crop.id}
+                    className="border-b border-hairline last:border-b-0 hover:bg-canvas/60 transition-colors"
+                  >
+                    <td className="sticky left-0 z-10 bg-surface py-3.5 px-4 sm:px-5 border-r border-hairline/60 sm:border-r-0">
+                      {crop.productSlug ? (
+                        <Link
+                          href={`/products/${crop.productSlug}`}
+                          className="font-medium text-forest hover:underline block whitespace-nowrap"
+                        >
+                          {crop.name}
+                        </Link>
+                      ) : (
+                        <span className="font-medium text-ink block whitespace-nowrap">
+                          {crop.name}
+                        </span>
+                      )}
+                      <span className="block text-xs text-ink-muted whitespace-nowrap">
+                        {crop.origin} · {crop.category}
+                      </span>
+                    </td>
+                    {MONTHS.map((m) => {
+                      const isPeak = crop.peakMonths.includes(m);
+                      const isAvailable = crop.months.includes(m);
+                      return (
+                        <td key={m} className="py-3.5 px-1.5 text-center">
+                          {isPeak ? (
+                            <span
+                              className="inline-block w-5 h-5 rounded-full bg-forest"
+                              title={`${m}월 절정기`}
+                            />
+                          ) : isAvailable ? (
+                            <span
+                              className="inline-block w-5 h-5 rounded-full bg-sage/35"
+                              title={`${m}월 출하`}
+                            />
+                          ) : (
+                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-hairline" />
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="px-5 py-3 bg-muted/40 border-t border-hairline flex flex-wrap items-center gap-4 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded-full bg-forest inline-block" />
+                가장 맛있는 절정기
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded-full bg-sage/35 inline-block" />
+                수확·출하 가능
+              </span>
+            </div>
           </div>
         </div>
       ) : (

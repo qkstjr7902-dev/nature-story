@@ -25,35 +25,35 @@ export default async function HomePage() {
     <div>
       {/* 1. 히어로 섹션 */}
       <section className="relative overflow-hidden border-b border-hairline">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="font-display text-xs sm:text-sm tracking-[0.24em] text-earth uppercase font-medium">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+              <p className="font-display text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.24em] text-earth uppercase font-medium">
                 {siteConfig.hero.eyebrow}
               </p>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-forest leading-[1.28] tracking-tight break-keep">
+              <h1 className="font-serif text-[1.85rem] sm:text-4xl lg:text-[2.85rem] font-semibold text-forest leading-[1.3] tracking-tight break-keep">
                 {siteConfig.hero.titleLine1}
                 <br />
                 {siteConfig.hero.titleLine2}
               </h1>
 
-              <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl break-keep">
+              <p className="text-[15px] sm:text-lg text-ink-secondary leading-relaxed max-w-xl break-keep">
                 {siteConfig.hero.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={siteConfig.hero.primaryCta.href}
-                  className="inline-flex items-center gap-2 rounded-full bg-forest text-surface px-6 py-3.5 text-sm font-medium hover:bg-forest-dark transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-forest text-surface px-4 sm:px-6 py-3.5 text-sm font-medium hover:bg-forest-dark transition-colors"
                 >
                   <span>{siteConfig.hero.primaryCta.label}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
 
                 <Link
                   href={siteConfig.hero.secondaryCta.href}
-                  className="inline-flex items-center gap-2 rounded-full bg-surface text-forest border border-hairline px-6 py-3.5 text-sm font-medium hover:border-forest transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-surface text-forest border border-hairline px-4 sm:px-6 py-3.5 text-sm font-medium hover:border-forest transition-colors"
                 >
                   <span>{siteConfig.hero.secondaryCta.label}</span>
                 </Link>
@@ -61,28 +61,28 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden border border-hairline bg-muted shadow-sm aspect-[16/11]">
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-hairline bg-muted shadow-sm aspect-[4/3] sm:aspect-[16/11]">
                 <img
                   src={siteConfig.hero.image}
                   alt={siteConfig.hero.imageAlt}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest/30 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-3 rounded-2xl bg-surface/90 backdrop-blur-md px-4 py-3 border border-hairline/80">
-                  <div className="flex items-center gap-2.5">
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-3 rounded-xl sm:rounded-2xl bg-surface/92 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 border border-hairline/80">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0">
                       <Leaf className="w-4 h-4" />
                     </span>
-                    <div className="text-xs leading-snug">
-                      <p className="font-semibold text-forest">산지 직송 제철 큐레이션</p>
-                      <p className="text-ink-muted">친환경·무농약 인증 농가와 함께합니다</p>
+                    <div className="text-xs leading-snug min-w-0">
+                      <p className="font-semibold text-forest truncate">산지 직송 제철 큐레이션</p>
+                      <p className="text-ink-muted truncate">친환경·무농약 인증 농가와 함께합니다</p>
                     </div>
                   </div>
                   <a
                     href={siteConfig.store.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-forest hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-forest hover:underline shrink-0"
                   >
                     <span>스토어</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -294,10 +294,10 @@ export default async function HomePage() {
                     key={post.slug}
                     className="group bg-surface rounded-2xl border border-hairline overflow-hidden flex-1 flex flex-col justify-between hover:border-forest/40 transition-colors"
                   >
-                    <div className="grid grid-cols-12 h-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-12 h-full">
                       <Link
                         href={`/journal/${post.slug}`}
-                        className="col-span-5 relative min-h-[150px] overflow-hidden bg-muted block"
+                        className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[150px] overflow-hidden bg-muted block"
                       >
                         <img
                           src={post.coverImage}
@@ -305,17 +305,17 @@ export default async function HomePage() {
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
-                      <div className="col-span-7 p-5 flex flex-col justify-between">
+                      <div className="sm:col-span-7 p-5 flex flex-col justify-between">
                         <div>
                           <p className="text-[11px] text-earth font-medium mb-1.5">
                             {post.category} · {formatDate(post.date)}
                           </p>
                           <Link href={`/journal/${post.slug}`}>
-                            <h3 className="font-serif text-base sm:text-lg font-semibold text-ink group-hover:text-forest transition-colors leading-snug line-clamp-2 break-keep">
+                            <h3 className="font-serif text-lg font-semibold text-ink group-hover:text-forest transition-colors leading-snug line-clamp-2 break-keep">
                               {post.title}
                             </h3>
                           </Link>
-                          <p className="mt-2 text-xs text-ink-secondary line-clamp-2 break-keep">
+                          <p className="mt-2 text-xs sm:text-sm text-ink-secondary line-clamp-2 break-keep">
                             {post.excerpt}
                           </p>
                         </div>
@@ -381,19 +381,19 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
             <a
               href={siteConfig.store.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-canvas text-forest px-6 py-3.5 text-sm font-semibold hover:bg-muted transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-canvas text-forest px-6 py-3.5 text-sm font-semibold hover:bg-muted transition-colors"
             >
               <span>{siteConfig.store.label}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-canvas/30 text-canvas px-6 py-3.5 text-sm font-medium hover:bg-canvas/10 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-canvas/30 text-canvas px-6 py-3.5 text-sm font-medium hover:bg-canvas/10 transition-colors"
             >
               <span>브랜드 스토리</span>
             </Link>

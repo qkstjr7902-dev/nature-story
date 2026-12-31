@@ -42,14 +42,30 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* 마크다운(영농일지·상품 상세) 에디토리얼 본문 스타일 */
 .editorial-prose {
   color: var(--ink-primary);
-  font-size: 1.05rem;
-  line-height: 1.9;
+  font-size: 0.98rem;
+  line-height: 1.85;
   word-break: keep-all;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose {
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
 }
 
 .editorial-prose > * + * {
@@ -126,21 +142,39 @@ body {
 }
 
 .editorial-prose table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: 1.75rem 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 0.75rem;
-  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose table {
+    display: table;
+    font-size: 0.95rem;
+  }
 }
 
 .editorial-prose th,
 .editorial-prose td {
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.9rem;
   text-align: left;
   border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose th,
+  .editorial-prose td {
+    padding: 0.85rem 1rem;
+    white-space: normal;
+  }
 }
 
 .editorial-prose th {

@@ -36,8 +36,8 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
 
   return (
     <div>
-      {/* 카테고리 필터 */}
-      <div className="flex flex-wrap items-center gap-2.5 mb-10">
+      {/* 카테고리 필터 (모바일 가로 스와이프 지원) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap mb-8 sm:mb-10">
         {categories.map((category) => {
           const active = selectedCategory === category;
           return (
@@ -45,7 +45,7 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full text-sm transition-colors border ${
+              className={`shrink-0 px-4 py-2 rounded-full text-sm transition-colors border ${
                 active
                   ? "bg-forest text-surface border-forest font-medium"
                   : "bg-surface text-ink-secondary border-hairline hover:border-forest/50 hover:text-forest"

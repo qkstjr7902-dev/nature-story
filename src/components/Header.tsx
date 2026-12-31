@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* 브랜드 로고 */}
         <Link
           href="/"
@@ -79,7 +79,7 @@ export function Header() {
 
       {/* 모바일 드롭다운 메뉴 */}
       {mobileOpen && (
-        <div className="md:hidden bg-surface border-b border-hairline px-5 py-5 space-y-3">
+        <div className="md:hidden bg-surface border-b border-hairline px-4 py-4 space-y-1.5 shadow-sm">
           {siteConfig.nav.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -88,22 +88,22 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block py-2 text-base ${
+                className={`block px-3.5 py-3 rounded-xl text-base transition-colors ${
                   isActive
-                    ? "text-forest font-semibold"
-                    : "text-ink-secondary hover:text-forest"
+                    ? "bg-forest/8 text-forest font-semibold"
+                    : "text-ink-secondary hover:bg-muted/60 hover:text-forest"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <div className="pt-3 border-t border-hairline">
+          <div className="pt-3 mt-2 border-t border-hairline">
             <a
               href={siteConfig.store.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-forest text-surface px-5 py-2.5 text-sm font-medium hover:bg-forest-dark transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-forest text-surface px-5 py-3 text-sm font-medium hover:bg-forest-dark transition-colors"
             >
               <span>{siteConfig.store.label}</span>
               <ArrowUpRight className="w-4 h-4" />
