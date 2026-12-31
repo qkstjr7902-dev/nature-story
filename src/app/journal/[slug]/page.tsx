@@ -28,6 +28,31 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/journal/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | 자연이야기 영농일지`,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
+      authors: [post.author],
+      url: `/journal/${post.slug}`,
+      images: [
+        {
+          url: post.coverImage,
+          width: 1200,
+          height: 675,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | 자연이야기 영농일지`,
+      description: post.excerpt,
+      images: [post.coverImage],
+    },
   };
 }
 

@@ -83,7 +83,19 @@ excerpt: "목록 카드에 표시될 짧은 요약 문장입니다."
 
 ---
 
-## 5. 로컬 실행 및 배포
+## 5. 제철 수확 캘린더 수정
+
+[`src/config/seasonal-calendar.ts`](src/config/seasonal-calendar.ts) 파일에서 월별 출하 작물(`months`), 가장 맛있는 절정기(`peakMonths`), 연결할 상품(`productSlug`)을 자유롭게 추가·수정할 수 있습니다.
+
+---
+
+## 6. 검색엔진(SEO) · 도메인 설정
+
+실제 도메인을 연결해 배포할 때는 [`src/config/site.ts`](src/config/site.ts)의 `siteUrl`을 수정하거나, Vercel 환경변수에 `NEXT_PUBLIC_SITE_URL=https://내도메인.kr`을 추가하면 `sitemap.xml`, `robots.txt`, 카카오톡 공유 썸네일(OG 이미지)이 자동으로 반영됩니다.
+
+---
+
+## 7. 로컬 실행 및 배포
 
 ```bash
 npm run dev      # 로컬 미리보기 (http://localhost:3000)

@@ -7,6 +7,9 @@
  */
 
 export const siteConfig = {
+  // 배포 도메인 (Vercel 배포 후 실제 도메인을 연결하면 NEXT_PUBLIC_SITE_URL 환경변수나 아래 값을 변경하세요)
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nature-story.vercel.app",
+
   // 기본 브랜드 정보
   name: "자연이야기",
   englishName: "NATURE STORY",

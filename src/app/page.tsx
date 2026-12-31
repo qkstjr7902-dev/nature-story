@@ -7,6 +7,7 @@ import {
   getAllJournalPosts,
   getAllProducts,
 } from "@/lib/content";
+import { SeasonalCalendar } from "@/components/SeasonalCalendar";
 
 export default async function HomePage() {
   const [products, journalPosts] = await Promise.all([
@@ -188,6 +189,30 @@ export default async function HomePage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* 3.5. 제철 수확 캘린더 */}
+      <section
+        id="seasonal-calendar"
+        className="border-t border-hairline bg-surface/60 py-20 sm:py-24"
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="space-y-2">
+              <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
+                Harvest Calendar
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+                자연이야기 제철 수확 캘린더
+              </h2>
+              <p className="text-sm sm:text-base text-ink-secondary break-keep">
+                월을 선택해 지금 가장 맛있는 제철 농산물과 다음 달 출하 예정 작물을 확인해 보세요.
+              </p>
+            </div>
+          </div>
+
+          <SeasonalCalendar />
         </div>
       </section>
 

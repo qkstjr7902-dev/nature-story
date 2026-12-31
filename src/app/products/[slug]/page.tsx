@@ -33,9 +33,33 @@ export async function generateMetadata({
   if (!product) {
     return { title: "상품을 찾을 수 없습니다" };
   }
+  const description = product.summary || product.subtitle;
   return {
     title: product.title,
-    description: product.summary || product.subtitle,
+    description,
+    alternates: {
+      canonical: `/products/${product.slug}`,
+    },
+    openGraph: {
+      title: `${product.title} | ${siteConfig.name}`,
+      description,
+      type: "website",
+      url: `/products/${product.slug}`,
+      images: [
+        {
+          url: product.image,
+          width: 1200,
+          height: 900,
+          alt: product.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.title} | ${siteConfig.name}`,
+      description,
+      images: [product.image],
+    },
   };
 }
 

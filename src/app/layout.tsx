@@ -28,16 +28,36 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "자연이야기",
+    "친환경 농산물",
+    "유기농 식자재",
+    "무농약 채소",
+    "산지 직송",
+    "영농일지",
+    "제철 농산물",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     type: "website",
     locale: "ko_KR",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
   },
 };
 
