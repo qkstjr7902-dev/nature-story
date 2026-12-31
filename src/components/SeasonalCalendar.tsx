@@ -3,23 +3,30 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, MapPin, Sparkles } from "lucide-react";
-import { seasonalCrops } from "@/config/seasonal-calendar";
+import { seasonalCrops, type Month } from "@/config/seasonal-calendar";
 
-const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+const MONTHS: readonly Month[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-function getSeasonLabel(month: number): string {
+interface SeasonalCalendarProps {
+  initialMonth: Month;
+}
+
+function getSeasonLabel(month: Month): string {
   if (month >= 3 && month <= 5) return "봄 제철";
   if (month >= 6 && month <= 8) return "여름 제철";
   if (month >= 9 && month <= 11) return "가을 제철";
   return "겨울 제철";
 }
 
-export function SeasonalCalendar() {
-  const currentMonth = new Date().getMonth() + 1;
-  const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth);
+function getNextMonth(month: Month): Month {
+  return month === 12 ? 1 : ((month + 1) as Month);
+}
+
+export function SeasonalCalendar({ initialMonth }: SeasonalCalendarProps) {
+  const [selectedMonth, setSelectedMonth] = useState<Month>(initialMonth);
   const [showYearMatrix, setShowYearMatrix] = useState(false);
 
-  const nextMonth = selectedMonth === 12 ? 1 : selectedMonth + 1;
+  const nextMonth = getNextMonth(selectedMonth);
 
   const { inSeason, upcoming } = useMemo(() => {
     const active = seasonalCrops
@@ -41,7 +48,6 @@ export function SeasonalCalendar() {
 
   return (
     <div className="space-y-8">
-      {/* 월 선택 바 + 연간 보기 토글 */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div
           className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2 flex-1"
@@ -50,7 +56,7 @@ export function SeasonalCalendar() {
         >
           {MONTHS.map((month) => {
             const isSelected = selectedMonth === month;
-            const isCurrent = currentMonth === month;
+            const isCurrent = initialMonth === month;
             return (
               <button
                 key={month}
@@ -89,7 +95,6 @@ export function SeasonalCalendar() {
       </div>
 
       {showYearMatrix ? (
-        /* 연간 수확 타임라인 매트릭스 */
         <div className="space-y-2">
           <p className="md:hidden text-xs text-ink-muted text-right">
             ← 좌우로 밀어 전체 월 보기 →
@@ -105,7 +110,7 @@ export function SeasonalCalendar() {
                     <th
                       key={m}
                       className={`py-3.5 px-2 text-center font-medium ${
-                        m === currentMonth ? "text-earth font-bold" : ""
+                        m === initialMonth ? "text-earth font-bold" : ""
                       }`}
                     >
                       {m}월
@@ -174,14 +179,13 @@ export function SeasonalCalendar() {
           </div>
         </div>
       ) : (
-        /* 선택 월 제철 작물 카드 */
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="px-3 py-1 rounded-full bg-forest text-surface text-xs font-medium">
                 {selectedMonth}월 · {getSeasonLabel(selectedMonth)}
               </span>
-              {selectedMonth === currentMonth && (
+              {selectedMonth === initialMonth && (
                 <span className="text-xs font-medium text-earth">
                   현재 수확 시즌
                 </span>
@@ -249,7 +253,6 @@ export function SeasonalCalendar() {
             })}
           </div>
 
-          {/* 다음 달 출하 예정 안내 */}
           {upcoming.length > 0 && (
             <div className="rounded-2xl bg-muted/60 border border-hairline px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 text-sm">

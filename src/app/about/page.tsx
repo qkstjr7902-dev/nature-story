@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -11,7 +12,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div>
-      {/* 헤더 배너 */}
       <section className="border-b border-hairline bg-muted/50">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <p className="font-display text-xs tracking-[0.24em] text-earth uppercase mb-3">
@@ -26,15 +26,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 브랜드 스토리 본문 + 사진 */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[4/3]">
-              <img
+            <div className="relative rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[4/3]">
+              <Image
                 src={siteConfig.about.storyImage}
                 alt={siteConfig.about.storyImageAlt}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
           </div>
@@ -53,7 +54,7 @@ export default function AboutPage() {
                 href="/journal"
                 className="inline-flex items-center gap-2 rounded-full bg-forest text-surface px-5 py-2.5 text-sm font-medium hover:bg-forest-dark transition-colors"
               >
-                <span>영농일지 보러가기</span>
+                <span>매거진 · 영농일지 보기</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
@@ -70,7 +71,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 핵심 가치 3가지 */}
       <section className="bg-muted/60 border-y border-hairline py-16 sm:py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="mb-12 space-y-2">
@@ -103,7 +103,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 걸어온 길 */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div className="mb-12 space-y-2">
           <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">

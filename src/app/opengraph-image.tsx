@@ -24,7 +24,6 @@ export default function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* 상단 브랜드 뱃지 */}
         <div
           style={{
             display: "flex",
@@ -71,7 +70,6 @@ export default function OpenGraphImage() {
           </span>
         </div>
 
-        {/* 중앙 메인 카피 */}
         <div
           style={{
             display: "flex",
@@ -102,7 +100,6 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* 하단 장식 바 */}
         <div
           style={{
             display: "flex",

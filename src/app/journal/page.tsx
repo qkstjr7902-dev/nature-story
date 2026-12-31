@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { getAllJournalPosts } from "@/lib/content";
+import { getAllJournalSummaries } from "@/lib/content";
 import { JournalCatalog } from "@/components/JournalCatalog";
 
 export const metadata: Metadata = {
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: `${siteConfig.name}의 산지 영농일지, 제철 보관·레시피, 농부 인터뷰, 친환경 상식 가이드 아카이브입니다.`,
 };
 
-export default async function JournalPage() {
-  const posts = await getAllJournalPosts();
+export default function JournalPage() {
+  const posts = getAllJournalSummaries();
 
   return (
     <div>

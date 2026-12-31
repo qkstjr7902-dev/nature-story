@@ -1,17 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import type { ProductItem } from "@/lib/content";
+import type { ProductSummary } from "@/lib/content";
+import { formatPrice } from "@/lib/format";
 import { siteConfig } from "@/config/site";
 
 interface ProductCatalogProps {
-  products: ProductItem[];
-}
-
-function formatWon(price: number): string {
-  return new Intl.NumberFormat("ko-KR").format(price) + "원";
+  products: ProductSummary[];
 }
 
 export function ProductCatalog({ products }: ProductCatalogProps) {
@@ -29,7 +27,6 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
 
   return (
     <div>
-      {/* 카테고리 필터 (모바일 가로 스와이프 지원) */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap mb-8 sm:mb-10">
         {categories.map((category) => {
           const active = selectedCategory === category;
@@ -50,7 +47,6 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
         })}
       </div>
 
-      {/* 상품 그리드 */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-hairline bg-surface p-12 text-center text-ink-secondary">
           해당 카테고리에 등록된 상품이 아직 없습니다.
@@ -68,10 +64,12 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
                   href={`/products/${product.slug}`}
                   className="relative aspect-[4/3] overflow-hidden bg-muted block"
                 >
-                  <img
+                  <Image
                     src={product.image}
                     alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface/92 text-forest backdrop-blur-sm border border-hairline/70">
@@ -107,7 +105,7 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
                   <div className="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                     <div className="flex items-baseline sm:block justify-between">
                       <p className="font-serif text-lg font-semibold text-forest">
-                        {formatWon(product.price)}
+                        {formatPrice(product.price)}
                       </p>
                       <p className="text-xs text-ink-muted">{product.unit}</p>
                     </div>

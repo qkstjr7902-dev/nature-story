@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { getAllProducts } from "@/lib/content";
+import { getAllProductSummaries } from "@/lib/content";
 import { ProductCatalog } from "@/components/ProductCatalog";
 
 export const metadata: Metadata = {
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: `${siteConfig.name}가 엄선한 친환경·유기농·무농약 제철 농산물과 식자재를 소개합니다.`,
 };
 
-export default async function ProductsPage() {
-  const products = await getAllProducts();
+export default function ProductsPage() {
+  const products = getAllProductSummaries();
 
   return (
     <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -10,11 +11,8 @@ import {
   Package,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import {
-  formatPrice,
-  getAllProducts,
-  getProductBySlug,
-} from "@/lib/content";
+import { getAllProducts, getProductBySlug } from "@/lib/content";
+import { formatPrice } from "@/lib/format";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -90,14 +88,16 @@ export default async function ProductDetailPage({
         <span>상품 목록으로 돌아가기</span>
       </Link>
 
-      {/* 상단 상품 요약 카드 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-14 border-b border-hairline">
         <div className="lg:col-span-6">
-          <div className="rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[4/3]">
-            <img
+          <div className="relative rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[4/3]">
+            <Image
               src={product.image}
               alt={product.title}
-              className="w-full h-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
             />
           </div>
         </div>
@@ -135,7 +135,6 @@ export default async function ProductDetailPage({
             <span className="text-sm text-ink-muted">{product.unit}</span>
           </div>
 
-          {/* 핵심 정보 표 */}
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
             <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-surface border border-hairline">
               <MapPin className="w-4 h-4 text-sage mt-0.5 shrink-0" />
@@ -167,7 +166,6 @@ export default async function ProductDetailPage({
             </div>
           </dl>
 
-          {/* 외부 스토어 구매 버튼 */}
           <div className="pt-2 space-y-2.5">
             <a
               href={buyUrl}
@@ -185,7 +183,6 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      {/* 마크다운 상세 설명 */}
       <section className="py-12 sm:py-16 max-w-3xl">
         <p className="font-display text-xs tracking-[0.24em] text-earth uppercase mb-2">
           Product Story
@@ -196,7 +193,6 @@ export default async function ProductDetailPage({
         />
       </section>
 
-      {/* 다른 제철 상품 */}
       {relatedProducts.length > 0 && (
         <section className="pt-12 border-t border-hairline">
           <h2 className="font-serif text-2xl font-semibold text-forest mb-6">
@@ -209,11 +205,13 @@ export default async function ProductDetailPage({
                 href={`/products/${item.slug}`}
                 className="group flex items-center gap-5 p-4 rounded-2xl bg-surface border border-hairline hover:border-forest/40 transition-colors"
               >
-                <div className="w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden bg-muted shrink-0">
-                  <img
+                <div className="relative w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden bg-muted shrink-0">
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="112px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="min-w-0">
@@ -230,7 +228,7 @@ export default async function ProductDetailPage({
           </div>
         </section>
       )}
-      {/* 모바일 하단 고정 구매 바 */}
+
       <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-surface/95 backdrop-blur-md border-t border-hairline px-4 py-3 shadow-lg">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <div className="min-w-0">

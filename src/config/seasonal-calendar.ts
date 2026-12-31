@@ -6,13 +6,15 @@
  * productSlug에 content/products/ 파일명(확장자 제외)을 넣으면 상품 상세 페이지로 바로 연결됩니다.
  */
 
+export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
 export interface SeasonalCrop {
   id: string;
   name: string;
   category: string;
   origin: string;
-  months: number[]; // 출하 가능 월 (1~12)
-  peakMonths: number[]; // 가장 맛있는 절정기 월 (1~12)
+  months: Month[]; // 출하 가능 월 (1~12)
+  peakMonths: Month[]; // 가장 맛있는 절정기 월 (1~12)
   note: string;
   productSlug?: string; // 연결할 상품 slug (선택)
 }

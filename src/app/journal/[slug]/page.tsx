@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -11,12 +12,11 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
-  formatDate,
-  formatPrice,
   getAllJournalPosts,
   getJournalPostBySlug,
   getProductBySlug,
 } from "@/lib/content";
+import { formatDate, formatPrice } from "@/lib/format";
 
 interface JournalDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -94,7 +94,6 @@ export default async function JournalDetailPage({
         <span>매거진 목록으로 돌아가기</span>
       </Link>
 
-      {/* 아티클 헤더 */}
       <header className="space-y-5 pb-8 border-b border-hairline">
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <span className="px-3 py-1 rounded-full bg-muted text-earth font-medium">
@@ -111,7 +110,6 @@ export default async function JournalDetailPage({
           {post.excerpt}
         </p>
 
-        {/* 산지 메타데이터 바 */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-ink-secondary">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="w-4 h-4 text-sage" />
@@ -134,22 +132,22 @@ export default async function JournalDetailPage({
         </div>
       </header>
 
-      {/* 커버 사진 */}
-      <div className="my-10 rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[16/9]">
-        <img
+      <div className="relative my-10 rounded-3xl overflow-hidden border border-hairline bg-muted aspect-[16/9]">
+        <Image
           src={post.coverImage}
           alt={post.title}
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="(max-width: 896px) 100vw, 896px"
+          className="object-cover"
         />
       </div>
 
-      {/* 본문 */}
       <div
         className="editorial-prose max-w-3xl mx-auto"
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
 
-      {/* 태그 */}
       {post.tags.length > 0 && (
         <div className="max-w-3xl mx-auto mt-12 pt-8 border-t border-hairline flex flex-wrap gap-2">
           {post.tags.map((tag) => (
@@ -163,18 +161,19 @@ export default async function JournalDetailPage({
         </div>
       )}
 
-      {/* 관련 상품 연결 카드 (글 → 구매 전환) */}
       {relatedProduct && (
         <section className="max-w-3xl mx-auto mt-12">
           <div className="rounded-2xl bg-surface border border-hairline p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
             <Link
               href={`/products/${relatedProduct.slug}`}
-              className="w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden bg-muted shrink-0 block"
+              className="relative w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden bg-muted shrink-0 block"
             >
-              <img
+              <Image
                 src={relatedProduct.image}
                 alt={relatedProduct.title}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 640px) 100vw, 128px"
+                className="object-cover"
               />
             </Link>
             <div className="flex-1 min-w-0 space-y-1.5">
@@ -219,7 +218,6 @@ export default async function JournalDetailPage({
         </section>
       )}
 
-      {/* 다른 매거진 글 */}
       {otherPosts.length > 0 && (
         <section className="mt-16 pt-12 border-t border-hairline">
           <h2 className="font-serif text-2xl font-semibold text-forest mb-6">
@@ -232,11 +230,13 @@ export default async function JournalDetailPage({
                 href={`/journal/${other.slug}`}
                 className="group rounded-2xl bg-surface border border-hairline overflow-hidden hover:border-forest/40 transition-colors"
               >
-                <div className="aspect-[16/10] bg-muted overflow-hidden">
-                  <img
+                <div className="relative aspect-[16/10] bg-muted overflow-hidden">
+                  <Image
                     src={other.coverImage}
                     alt={other.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-5 space-y-2">

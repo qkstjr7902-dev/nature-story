@@ -1,12 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Calendar, Leaf, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import {
-  formatDate,
-  formatPrice,
-  getAllJournalPosts,
-  getAllProducts,
-} from "@/lib/content";
+import { getAllJournalPosts, getAllProducts } from "@/lib/content";
+import { formatDate, formatPrice, getCurrentKstMonth } from "@/lib/format";
 import { SeasonalCalendar } from "@/components/SeasonalCalendar";
 
 export default async function HomePage() {
@@ -15,6 +12,7 @@ export default async function HomePage() {
     getAllJournalPosts(),
   ]);
 
+  const currentMonth = getCurrentKstMonth();
   const featuredProducts = products.filter((p) => p.featured).slice(0, 3);
   const displayProducts =
     featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
@@ -23,7 +21,6 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* 1. 히어로 섹션 */}
       <section className="relative overflow-hidden border-b border-hairline">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -62,10 +59,13 @@ export default async function HomePage() {
 
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-hairline bg-muted shadow-sm aspect-[4/3] sm:aspect-[16/11]">
-                <img
+                <Image
                   src={siteConfig.hero.image}
                   alt={siteConfig.hero.imageAlt}
-                  className="w-full h-full object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-3 rounded-xl sm:rounded-2xl bg-surface/92 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 border border-hairline/80">
@@ -94,7 +94,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. 핵심 신뢰 지표 바 */}
       <section className="bg-muted/70 border-b border-hairline">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
@@ -112,7 +111,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. 제철 추천 상품 섹션 */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div className="space-y-2">
@@ -144,10 +142,12 @@ export default async function HomePage() {
                   href={`/products/${product.slug}`}
                   className="relative aspect-[4/3] overflow-hidden bg-muted block"
                 >
-                  <img
+                  <Image
                     src={product.image}
                     alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface/92 text-forest backdrop-blur-sm border border-hairline/70">
                     {product.certification}
@@ -192,7 +192,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3.5. 제철 수확 캘린더 */}
       <section
         id="seasonal-calendar"
         className="border-t border-hairline bg-surface/60 py-20 sm:py-24"
@@ -212,11 +211,10 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <SeasonalCalendar />
+          <SeasonalCalendar initialMonth={currentMonth} />
         </div>
       </section>
 
-      {/* 4. 영농일지 매거진 섹션 */}
       <section className="bg-muted/60 border-y border-hairline py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -239,16 +237,17 @@ export default async function HomePage() {
 
           {latestPost && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* 좌측 대표 일지 */}
               <article className="lg:col-span-7 group bg-surface rounded-2xl border border-hairline overflow-hidden flex flex-col hover:border-forest/40 transition-colors">
                 <Link
                   href={`/journal/${latestPost.slug}`}
                   className="relative aspect-[16/10] overflow-hidden bg-muted block"
                 >
-                  <img
+                  <Image
                     src={latestPost.coverImage}
                     alt={latestPost.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
                 <div className="p-7 flex-1 flex flex-col justify-between">
@@ -287,7 +286,6 @@ export default async function HomePage() {
                 </div>
               </article>
 
-              {/* 우측 서브 일지 2건 */}
               <div className="lg:col-span-5 flex flex-col gap-6">
                 {secondaryPosts.map((post) => (
                   <article
@@ -299,10 +297,12 @@ export default async function HomePage() {
                         href={`/journal/${post.slug}`}
                         className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[150px] overflow-hidden bg-muted block"
                       >
-                        <img
+                        <Image
                           src={post.coverImage}
                           alt={post.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          fill
+                          sizes="(max-width: 640px) 100vw, 22vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                       <div className="sm:col-span-7 p-5 flex flex-col justify-between">
@@ -333,7 +333,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. 자연이야기 브랜드 철학 */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
         <div className="max-w-2xl mb-14 space-y-3">
           <p className="font-display text-xs tracking-[0.24em] text-earth uppercase">
@@ -364,7 +363,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. 하단 스토어 CTA 배너 */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="rounded-3xl bg-forest text-canvas px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">

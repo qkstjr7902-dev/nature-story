@@ -13,7 +13,6 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
-        {/* 브랜드 로고 */}
         <Link
           href="/"
           className="flex items-center gap-2.5 group"
@@ -32,7 +31,6 @@ export function Header() {
           </div>
         </Link>
 
-        {/* 데스크톱 내비게이션 */}
         <nav className="hidden md:flex items-center gap-8" aria-label="주 메뉴">
           {siteConfig.nav.map((item) => {
             const isActive =
@@ -53,7 +51,6 @@ export function Header() {
           })}
         </nav>
 
-        {/* 데스크톱 외부 스토어 CTA */}
         <div className="hidden md:flex items-center">
           <a
             href={siteConfig.store.url}
@@ -66,7 +63,6 @@ export function Header() {
           </a>
         </div>
 
-        {/* 모바일 메뉴 버튼 */}
         <button
           type="button"
           className="md:hidden p-2 rounded-lg text-forest hover:bg-muted transition-colors"
@@ -77,7 +73,6 @@ export function Header() {
         </button>
       </div>
 
-      {/* 모바일 드롭다운 메뉴 */}
       {mobileOpen && (
         <div className="md:hidden bg-surface border-b border-hairline px-4 py-4 space-y-1.5 shadow-sm">
           {siteConfig.nav.map((item) => {

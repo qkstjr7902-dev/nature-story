@@ -1,22 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
-import type { JournalPost } from "@/lib/content";
+import type { JournalSummary } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 
 interface JournalCatalogProps {
-  posts: JournalPost[];
-}
-
-function formatKoreanDate(dateStr: string): string {
-  const date = new Date(dateStr);
-  if (Number.isNaN(date.getTime())) return dateStr;
-  return new Intl.DateTimeFormat("ko-KR", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
+  posts: JournalSummary[];
 }
 
 export function JournalCatalog({ posts }: JournalCatalogProps) {
@@ -36,7 +28,6 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
 
   return (
     <div>
-      {/* 카테고리 필터 (모바일 가로 스와이프 지원) */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap mb-8 sm:mb-10">
         {categories.map((category) => {
           const active = selectedCategory === category;
@@ -63,16 +54,17 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
         </div>
       ) : (
         <div className="space-y-10">
-          {/* 최신 대표 영농일지 (매거진 가로형 피처 카드) */}
           <article className="group grid grid-cols-1 lg:grid-cols-12 bg-surface rounded-2xl border border-hairline overflow-hidden hover:border-forest/40 transition-colors">
             <Link
               href={`/journal/${leadPost.slug}`}
               className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-muted block"
             >
-              <img
+              <Image
                 src={leadPost.coverImage}
                 alt={leadPost.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
             <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
@@ -83,7 +75,7 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
-                    {formatKoreanDate(leadPost.date)}
+                    {formatDate(leadPost.date)}
                   </span>
                 </div>
 
@@ -114,7 +106,6 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
             </div>
           </article>
 
-          {/* 나머지 영농일지 목록 */}
           {restPosts.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {restPosts.map((post) => (
@@ -126,10 +117,12 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
                     href={`/journal/${post.slug}`}
                     className="relative aspect-[16/10] overflow-hidden bg-muted block"
                   >
-                    <img
+                    <Image
                       src={post.coverImage}
                       alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </Link>
 
@@ -137,7 +130,7 @@ export function JournalCatalog({ posts }: JournalCatalogProps) {
                     <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted mb-3">
                       <span className="text-earth font-medium">{post.category}</span>
                       <span>·</span>
-                      <span>{formatKoreanDate(post.date)}</span>
+                      <span>{formatDate(post.date)}</span>
                       <span>·</span>
                       <span>{post.readingTime}</span>
                     </div>

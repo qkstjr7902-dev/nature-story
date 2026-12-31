@@ -36,7 +36,6 @@ export default function ContactPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 space-y-10">
-        {/* 주요 연락 채널 카드 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="rounded-2xl bg-surface border border-hairline p-7 space-y-4">
             <span className="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center">
@@ -94,7 +93,6 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* 오시는 길 & 사업자 정보 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 rounded-2xl bg-surface border border-hairline p-7 sm:p-9 space-y-5">
             <div className="flex items-center gap-2 text-earth text-xs font-medium uppercase tracking-wider">
